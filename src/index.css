@@ -1,0 +1,353 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Deep Midnight - Serious, deeply focused, premium */
+    --background: 224 35% 8%;
+    --foreground: 210 40% 98%;
+
+    /* Slightly lighter midnight for cards */
+    --card: 224 35% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 224 35% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Electric Blue - High energy, vibrant, tech-forward */
+    --primary: 210 100% 60%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 217 33% 22%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Electric Amber/Gold - Complementary high energy */
+    --accent: 40 95% 50%;
+    --accent-foreground: 222 47% 11%;
+
+    /* Rose/Red - Caution (Negative) but not alarmist */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Neon Green - Vivid Growth */
+    --success: 150 100% 50%;
+    --success-foreground: 222 47% 11%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    --border: 217 33% 22%;
+    --input: 217 33% 20%;
+    --ring: 210 100% 60%;
+
+    --radius: 1rem;
+
+    --chart-up: 150 100% 50%;
+    --chart-down: 0 84% 60%;
+    --chart-line: 210 100% 60%;
+
+    --sidebar-background: 224 35% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 100% 60%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 217 33% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 22%;
+    --sidebar-ring: 210 100% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210, 100%, 60%) 0%, hsl(200, 100%, 50%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(224, 35% 15%) 0%, hsl(224, 35% 10%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(40, 95%, 50%) 0%, hsl(35, 100%, 60%) 100%);
+  }
+
+  .dark {
+    --background: 224 35% 8%;
+    --foreground: 210 40% 98%;
+    --card: 224 35% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 35% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 100% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 22%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 20%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 40 95% 50%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 22%;
+    --input: 217 33% 20%;
+    --ring: 210 100% 60%;
+    --sidebar-background: 224 35% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 22%;
+    --sidebar-ring: 210 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* User uploaded background with heavy overlay for contrast */
+    background: 
+      linear-gradient(to bottom, rgba(10, 15, 30, 0.9), rgba(10, 15, 30, 0.95)),
+      url('/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  .font-sans {
+    font-family: 'Nunito', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .game-card {
+    @apply bg-card/80 border border-border/50 shadow-lg backdrop-blur-sm;
+    background: linear-gradient(145deg, hsl(224, 35% 15% / 0.9) 0%, hsl(224, 35% 10% / 0.9) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .game-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, hsl(var(--primary) / 0.05) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  /* Scanline effect for ultimate tech vibes */
+  .scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(0, 0, 0, 0.2) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  .glow-card {
+    box-shadow: 
+      0 0 0 1px hsl(var(--border)),
+      0 4px 30px hsl(var(--primary) / 0.15),
+      0 1px 3px hsl(0 0% 0% / 0.5);
+  }
+
+  .stat-card {
+    @apply game-card rounded-2xl p-5 relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 0 0 1px hsl(var(--primary) / 0.3),
+      0 8px 40px hsl(var(--primary) / 0.15);
+  }
+
+  .price-up {
+    @apply text-success;
+  }
+
+  .price-down {
+    @apply text-destructive;
+  }
+
+  .ticker-scroll {
+    animation: ticker 40s linear infinite;
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .badge-pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold;
+  }
+
+  .badge-success {
+    @apply badge-pill bg-success/20 text-success;
+  }
+
+  .badge-destructive {
+    @apply badge-pill bg-destructive/20 text-destructive;
+  }
+
+  .badge-primary {
+    @apply badge-pill bg-primary/20 text-primary;
+  }
+
+  .badge-accent {
+    @apply badge-pill bg-accent/20 text-accent;
+  }
+
+  .btn-primary-gradient {
+    background: var(--gradient-primary);
+    @apply text-primary-foreground font-bold shadow-lg;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary-gradient:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 25px hsl(var(--primary) / 0.35);
+  }
+
+  .btn-accent-gradient {
+    background: var(--gradient-accent);
+    @apply text-accent-foreground font-bold shadow-lg;
+  }
+
+  .chart-gradient-up {
+    background: linear-gradient(180deg, hsl(var(--success) / 0.25) 0%, transparent 100%);
+  }
+
+  .chart-gradient-down {
+    background: linear-gradient(180deg, hsl(var(--destructive) / 0.25) 0%, transparent 100%);
+  }
+
+  .stock-row {
+    @apply transition-all duration-200 cursor-pointer;
+  }
+
+  .stock-row:hover {
+    @apply bg-muted/50;
+    transform: translateX(4px);
+  }
+
+  .stock-row.selected {
+    @apply bg-primary/10 border-l-2 border-l-primary;
+  }
+
+  .number-display {
+    @apply font-display tracking-tight tabular-nums;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-accent {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.2), inset 0 0 20px hsl(var(--primary) / 0.03);
+  }
+
+  .border-glow-accent {
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.25);
+  }
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.3);
+  }
+  50% {
+    opacity: 0.9;
+    box-shadow: 0 0 25px hsl(var(--primary) / 0.5);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 0%,
+    hsl(var(--border)) 50%,
+    hsl(var(--muted)) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
